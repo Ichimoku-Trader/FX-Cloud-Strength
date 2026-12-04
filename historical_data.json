@@ -1,8 +1,102 @@
 {
   "history": [
     {
-      "timestamp": "2026-12-03 00:01:00",
+      "timestamp": "2026-12-04 00:01:00",
       "recordNumber": 1,
+      "strongest": [
+        {
+          "currency": "USD",
+          "w1": 323,
+          "d1": 277,
+          "avg": 300
+        },
+        {
+          "currency": "JPY",
+          "w1": 209,
+          "d1": 140,
+          "avg": 174.5
+        },
+        {
+          "currency": "CAD",
+          "w1": 77,
+          "d1": 193,
+          "avg": 135
+        }
+      ],
+      "weakest": [
+        {
+          "currency": "NZD",
+          "w1": -306,
+          "d1": -220,
+          "avg": -263
+        },
+        {
+          "currency": "AUD",
+          "w1": -278,
+          "d1": -145,
+          "avg": -211.5
+        },
+        {
+          "currency": "EUR",
+          "w1": -106,
+          "d1": -78,
+          "avg": -92
+        }
+      ],
+      "allCurrencies": [
+        {
+          "currency": "USD",
+          "w1": 323,
+          "d1": 277,
+          "avg": 300
+        },
+        {
+          "currency": "JPY",
+          "w1": 209,
+          "d1": 140,
+          "avg": 174.5
+        },
+        {
+          "currency": "CAD",
+          "w1": 77,
+          "d1": 193,
+          "avg": 135
+        },
+        {
+          "currency": "GBP",
+          "w1": 87,
+          "d1": -26,
+          "avg": 30.5
+        },
+        {
+          "currency": "CHF",
+          "w1": -6,
+          "d1": -141,
+          "avg": -73.5
+        },
+        {
+          "currency": "EUR",
+          "w1": -106,
+          "d1": -78,
+          "avg": -92
+        },
+        {
+          "currency": "AUD",
+          "w1": -278,
+          "d1": -145,
+          "avg": -211.5
+        },
+        {
+          "currency": "NZD",
+          "w1": -306,
+          "d1": -220,
+          "avg": -263
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-03 00:01:00",
+      "recordNumber": 2,
       "strongest": [
         {
           "currency": "USD",
@@ -96,7 +190,7 @@
     },
     {
       "timestamp": "2026-12-02 00:01:00",
-      "recordNumber": 2,
+      "recordNumber": 3,
       "strongest": [
         {
           "currency": "USD",
@@ -190,7 +284,7 @@
     },
     {
       "timestamp": "2026-12-01 00:01:00",
-      "recordNumber": 3,
+      "recordNumber": 4,
       "strongest": [
         {
           "currency": "USD",
@@ -284,7 +378,7 @@
     },
     {
       "timestamp": "2026-11-30 00:01:00",
-      "recordNumber": 4,
+      "recordNumber": 5,
       "strongest": [
         {
           "currency": "USD",
@@ -378,7 +472,7 @@
     },
     {
       "timestamp": "2026-11-27 00:01:00",
-      "recordNumber": 5,
+      "recordNumber": 6,
       "strongest": [
         {
           "currency": "USD",
@@ -472,7 +566,7 @@
     },
     {
       "timestamp": "2026-11-26 00:01:00",
-      "recordNumber": 6,
+      "recordNumber": 7,
       "strongest": [
         {
           "currency": "USD",
@@ -566,7 +660,7 @@
     },
     {
       "timestamp": "2026-11-25 00:01:00",
-      "recordNumber": 7,
+      "recordNumber": 8,
       "strongest": [
         {
           "currency": "USD",
@@ -660,7 +754,7 @@
     },
     {
       "timestamp": "2026-11-24 00:01:00",
-      "recordNumber": 8,
+      "recordNumber": 9,
       "strongest": [
         {
           "currency": "USD",
@@ -754,7 +848,7 @@
     },
     {
       "timestamp": "2026-11-23 00:01:00",
-      "recordNumber": 9,
+      "recordNumber": 10,
       "strongest": [
         {
           "currency": "USD",
@@ -848,7 +942,7 @@
     },
     {
       "timestamp": "2026-11-20 00:01:00",
-      "recordNumber": 10,
+      "recordNumber": 11,
       "strongest": [
         {
           "currency": "USD",
@@ -942,7 +1036,7 @@
     },
     {
       "timestamp": "2026-11-19 00:01:00",
-      "recordNumber": 11,
+      "recordNumber": 12,
       "strongest": [
         {
           "currency": "USD",
@@ -1036,100 +1130,6 @@
     },
     {
       "timestamp": "2026-11-18 07:33:00",
-      "recordNumber": 12,
-      "strongest": [
-        {
-          "currency": "USD",
-          "w1": 258,
-          "d1": 287,
-          "avg": 272.5
-        },
-        {
-          "currency": "JPY",
-          "w1": 202,
-          "d1": 110,
-          "avg": 156
-        },
-        {
-          "currency": "GBP",
-          "w1": 126,
-          "d1": 177,
-          "avg": 151.5
-        }
-      ],
-      "weakest": [
-        {
-          "currency": "NZD",
-          "w1": -211,
-          "d1": -191,
-          "avg": -201
-        },
-        {
-          "currency": "AUD",
-          "w1": -60,
-          "d1": -313,
-          "avg": -186.5
-        },
-        {
-          "currency": "CHF",
-          "w1": -219,
-          "d1": -52,
-          "avg": -135.5
-        }
-      ],
-      "allCurrencies": [
-        {
-          "currency": "USD",
-          "w1": 258,
-          "d1": 287,
-          "avg": 272.5
-        },
-        {
-          "currency": "JPY",
-          "w1": 202,
-          "d1": 110,
-          "avg": 156
-        },
-        {
-          "currency": "GBP",
-          "w1": 126,
-          "d1": 177,
-          "avg": 151.5
-        },
-        {
-          "currency": "CAD",
-          "w1": 66,
-          "d1": 78,
-          "avg": 72
-        },
-        {
-          "currency": "EUR",
-          "w1": -162,
-          "d1": -96,
-          "avg": -129
-        },
-        {
-          "currency": "CHF",
-          "w1": -219,
-          "d1": -52,
-          "avg": -135.5
-        },
-        {
-          "currency": "AUD",
-          "w1": -60,
-          "d1": -313,
-          "avg": -186.5
-        },
-        {
-          "currency": "NZD",
-          "w1": -211,
-          "d1": -191,
-          "avg": -201
-        }
-      ]
-    },
-    {
-      "timestamp": "2026-11-18 00:01:00",
       "recordNumber": 13,
       "strongest": [
         {
@@ -1223,101 +1223,101 @@
       ]
     },
     {
-      "timestamp": "2026-11-17 11:02:00",
+      "timestamp": "2026-11-18 00:01:00",
       "recordNumber": 14,
       "strongest": [
         {
           "currency": "USD",
           "w1": 258,
-          "d1": 278,
-          "avg": 268
+          "d1": 287,
+          "avg": 272.5
         },
         {
           "currency": "JPY",
           "w1": 202,
-          "d1": 72,
-          "avg": 137
+          "d1": 110,
+          "avg": 156
         },
         {
           "currency": "GBP",
           "w1": 126,
-          "d1": 136,
-          "avg": 131
+          "d1": 177,
+          "avg": 151.5
         }
       ],
       "weakest": [
         {
           "currency": "NZD",
           "w1": -211,
-          "d1": -175,
-          "avg": -193
+          "d1": -191,
+          "avg": -201
         },
         {
           "currency": "AUD",
           "w1": -60,
-          "d1": -263,
-          "avg": -161.5
+          "d1": -313,
+          "avg": -186.5
         },
         {
           "currency": "CHF",
           "w1": -219,
-          "d1": -69,
-          "avg": -144
+          "d1": -52,
+          "avg": -135.5
         }
       ],
       "allCurrencies": [
         {
           "currency": "USD",
           "w1": 258,
-          "d1": 278,
-          "avg": 268
+          "d1": 287,
+          "avg": 272.5
         },
         {
           "currency": "JPY",
           "w1": 202,
-          "d1": 72,
-          "avg": 137
+          "d1": 110,
+          "avg": 156
         },
         {
           "currency": "GBP",
           "w1": 126,
-          "d1": 136,
-          "avg": 131
+          "d1": 177,
+          "avg": 151.5
         },
         {
           "currency": "CAD",
           "w1": 66,
-          "d1": 118,
-          "avg": 92
+          "d1": 78,
+          "avg": 72
         },
         {
           "currency": "EUR",
           "w1": -162,
-          "d1": -97,
-          "avg": -129.5
+          "d1": -96,
+          "avg": -129
         },
         {
           "currency": "CHF",
           "w1": -219,
-          "d1": -69,
-          "avg": -144
+          "d1": -52,
+          "avg": -135.5
         },
         {
           "currency": "AUD",
           "w1": -60,
-          "d1": -263,
-          "avg": -161.5
+          "d1": -313,
+          "avg": -186.5
         },
         {
           "currency": "NZD",
           "w1": -211,
-          "d1": -175,
-          "avg": -193
+          "d1": -191,
+          "avg": -201
         }
       ]
     },
     {
-      "timestamp": "2026-11-17 09:51:00",
+      "timestamp": "2026-11-17 11:02:00",
       "recordNumber": 15,
       "strongest": [
         {
@@ -1411,7 +1411,7 @@
       ]
     },
     {
-      "timestamp": "2026-11-17 00:01:00",
+      "timestamp": "2026-11-17 09:51:00",
       "recordNumber": 16,
       "strongest": [
         {
@@ -1505,8 +1505,102 @@
       ]
     },
     {
-      "timestamp": "2026-11-16 15:09:00",
+      "timestamp": "2026-11-17 00:01:00",
       "recordNumber": 17,
+      "strongest": [
+        {
+          "currency": "USD",
+          "w1": 258,
+          "d1": 278,
+          "avg": 268
+        },
+        {
+          "currency": "JPY",
+          "w1": 202,
+          "d1": 72,
+          "avg": 137
+        },
+        {
+          "currency": "GBP",
+          "w1": 126,
+          "d1": 136,
+          "avg": 131
+        }
+      ],
+      "weakest": [
+        {
+          "currency": "NZD",
+          "w1": -211,
+          "d1": -175,
+          "avg": -193
+        },
+        {
+          "currency": "AUD",
+          "w1": -60,
+          "d1": -263,
+          "avg": -161.5
+        },
+        {
+          "currency": "CHF",
+          "w1": -219,
+          "d1": -69,
+          "avg": -144
+        }
+      ],
+      "allCurrencies": [
+        {
+          "currency": "USD",
+          "w1": 258,
+          "d1": 278,
+          "avg": 268
+        },
+        {
+          "currency": "JPY",
+          "w1": 202,
+          "d1": 72,
+          "avg": 137
+        },
+        {
+          "currency": "GBP",
+          "w1": 126,
+          "d1": 136,
+          "avg": 131
+        },
+        {
+          "currency": "CAD",
+          "w1": 66,
+          "d1": 118,
+          "avg": 92
+        },
+        {
+          "currency": "EUR",
+          "w1": -162,
+          "d1": -97,
+          "avg": -129.5
+        },
+        {
+          "currency": "CHF",
+          "w1": -219,
+          "d1": -69,
+          "avg": -144
+        },
+        {
+          "currency": "AUD",
+          "w1": -60,
+          "d1": -263,
+          "avg": -161.5
+        },
+        {
+          "currency": "NZD",
+          "w1": -211,
+          "d1": -175,
+          "avg": -193
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-11-16 15:09:00",
+      "recordNumber": 18,
       "strongest": [
         {
           "currency": "USD",
@@ -1600,7 +1694,7 @@
     },
     {
       "timestamp": "2026-11-13 02:01:00",
-      "recordNumber": 18,
+      "recordNumber": 19,
       "strongest": [
         {
           "currency": "USD",
@@ -1694,7 +1788,7 @@
     },
     {
       "timestamp": "2026-11-12 02:01:00",
-      "recordNumber": 19,
+      "recordNumber": 20,
       "strongest": [
         {
           "currency": "USD",
@@ -1788,7 +1882,7 @@
     },
     {
       "timestamp": "2026-11-11 02:01:00",
-      "recordNumber": 20,
+      "recordNumber": 21,
       "strongest": [
         {
           "currency": "USD",
@@ -1882,7 +1976,7 @@
     },
     {
       "timestamp": "2026-11-10 02:01:00",
-      "recordNumber": 21,
+      "recordNumber": 22,
       "strongest": [
         {
           "currency": "GBP",
@@ -1976,7 +2070,7 @@
     },
     {
       "timestamp": "2026-11-09 08:31:00",
-      "recordNumber": 22,
+      "recordNumber": 23,
       "strongest": [
         {
           "currency": "USD",
@@ -2070,7 +2164,7 @@
     },
     {
       "timestamp": "2026-11-06 02:01:00",
-      "recordNumber": 23,
+      "recordNumber": 24,
       "strongest": [
         {
           "currency": "GBP",
@@ -2164,7 +2258,7 @@
     },
     {
       "timestamp": "2026-11-05 02:01:00",
-      "recordNumber": 24,
+      "recordNumber": 25,
       "strongest": [
         {
           "currency": "GBP",
@@ -2258,7 +2352,7 @@
     },
     {
       "timestamp": "2026-11-04 02:01:00",
-      "recordNumber": 25,
+      "recordNumber": 26,
       "strongest": [
         {
           "currency": "GBP",
@@ -2352,7 +2446,7 @@
     },
     {
       "timestamp": "2026-11-03 02:01:00",
-      "recordNumber": 26,
+      "recordNumber": 27,
       "strongest": [
         {
           "currency": "GBP",
@@ -2446,7 +2540,7 @@
     },
     {
       "timestamp": "2026-11-02 02:01:00",
-      "recordNumber": 27,
+      "recordNumber": 28,
       "strongest": [
         {
           "currency": "GBP",
@@ -2540,7 +2634,7 @@
     },
     {
       "timestamp": "2026-10-30 02:01:00",
-      "recordNumber": 28,
+      "recordNumber": 29,
       "strongest": [
         {
           "currency": "GBP",
@@ -2634,7 +2728,7 @@
     },
     {
       "timestamp": "2026-10-29 02:01:00",
-      "recordNumber": 29,
+      "recordNumber": 30,
       "strongest": [
         {
           "currency": "USD",
@@ -2728,7 +2822,7 @@
     },
     {
       "timestamp": "2026-10-28 02:01:00",
-      "recordNumber": 30,
+      "recordNumber": 31,
       "strongest": [
         {
           "currency": "USD",
@@ -2822,7 +2916,7 @@
     },
     {
       "timestamp": "2026-10-27 02:01:00",
-      "recordNumber": 31,
+      "recordNumber": 32,
       "strongest": [
         {
           "currency": "USD",
@@ -2916,7 +3010,7 @@
     },
     {
       "timestamp": "2026-10-26 11:58:00",
-      "recordNumber": 32,
+      "recordNumber": 33,
       "strongest": [
         {
           "currency": "GBP",
@@ -3010,7 +3104,7 @@
     },
     {
       "timestamp": "2026-10-23 01:01:00",
-      "recordNumber": 33,
+      "recordNumber": 34,
       "strongest": [
         {
           "currency": "USD",
@@ -3103,8 +3197,8 @@
       ]
     }
   ],
-  "totalRecords": 33,
-  "generatedAt": "2026-12-03T04:00:28.025Z",
+  "totalRecords": 34,
+  "generatedAt": "2026-12-04T04:00:27.970Z",
   "dataSource": "Google Sheets - FX Cloud Strength",
   "description": "Historical currency strength data - last 7 records"
 }
