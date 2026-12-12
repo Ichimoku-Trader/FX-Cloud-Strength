@@ -871,7 +871,6 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    text-decoration: none;
     color: #1f2937;
     max-width: 680px;
     margin: 20px auto;
@@ -880,6 +879,21 @@
     background-color: #ffffff;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     font-family: Arial, sans-serif;
+  }
+
+  /* Wspólny styl dla obu klikalnych bloków */
+  .sponsor-link-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.2s ease;
+  }
+
+  .sponsor-link-block:hover {
+    opacity: 0.85;
   }
 
   .sponsor-banner {
@@ -925,12 +939,11 @@
     border-radius: 6px;
   }
 
-  /* Sekcja z drugim obrazkiem (2027) na dole */
+  /* Drugi klikalny blok (2027) na dole */
   .second-banner-box {
-    width: 100%;
     margin-top: 24px;
     padding-top: 24px;
-    border-top: 1px solid #e5e7eb; /* Linia oddzielająca obie sekcje */
+    border-top: 1px solid #e5e7eb;
   }
 
   .banner-caption {
@@ -941,29 +954,27 @@
   }
 </style>
 
-<!-- Sponsor 2: Weekly Analysis -->
-<a href="https://geolink.xtb.com/SEW8C" target="_blank" rel="noopener" class="sponsor-card">
+<!-- Główny kontener karty -->
+<div class="sponsor-card">
     
-    <!-- 1. Pierwsze zdjęcie -->
-    <img src="weekly_banner.png" alt="Bieżąca analiza rynków?" class="sponsor-banner">
+    <!-- 1. Pierwszy link: Analiza tygodniowa -->
+    <a href="https://xtb.com" target="_blank" rel="noopener" class="sponsor-link-block">
+        <img src="weekly_banner.png" alt="Bieżąca analiza rynków?" class="sponsor-banner">
+        <div class="sponsor-info">
+            <div class="sponsor-label">📊 Analiza Tygodniowa</div>
+            <h2 class="sponsor-title">Co Przyniesie Tydzień?</h2>
+            <span class="weekly-update-badge">🔄 Aktualizacja Co Tydzień</span>
+        </div>
+    </a>
 
-    <!-- 2. Stopka bezpośrednio pod pierwszym zdjęciem -->
-    <div class="sponsor-info">
-        <div class="sponsor-label">📊 Analiza Tygodniowa</div>
-        <h2 class="sponsor-title">Co Przyniesie Tydzień?</h2>
-        <span class="weekly-update-badge">🔄 Aktualizacja Co Tydzień</span>
-    </div>
-
-    <!-- 3. Drugie zdjęcie z podpisem na dole -->
-    <div class="second-banner-box">
+    <!-- 2. Drugi link: Prognoza 2027 -->
+    <a href="https://geolink.xtb.com/i4oVg" target="_blank" rel="noopener" class="sponsor-link-block second-banner-box">
         <img src="2027.png" alt="Czego spodziewać się w 2027 roku?" class="sponsor-banner">
         <p class="banner-caption">Czego spodziewać się w 2027 roku?</p>
-    </div>
+    </a>
 
-</a>
+</div>
 
-
-                </div>
             </div>
         </div>
 
