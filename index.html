@@ -873,7 +873,7 @@
     text-align: center;
     text-decoration: none;
     color: #1f2937;
-    max-width: 680px;          /* Optymalna szerokość dla układu pionowego */
+    max-width: 680px;
     margin: 20px auto;
     padding: 24px;
     border-radius: 12px;
@@ -889,28 +889,12 @@
     display: block;
   }
 
-  /* Sekcja z drugim obrazkiem (2027) */
-  .second-banner-box {
-    width: 100%;
-    margin-top: 24px;          /* Odstęp od górnego banera */
-    padding-top: 24px;
-    border-top: 1px solid #e5e7eb; /* Delikatna linia oddzielająca sekcje */
-  }
-
-  .banner-caption {
-    font-size: 18px;
-    font-weight: 700;
-    color: #111827;
-    margin: 14px 0 0 0;        /* Odstęp napisu od obrazka 2027.png */
-  }
-
+  /* Stopka pod pierwszym zdjęciem */
   .sponsor-info {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 24px;
-    padding-top: 20px;
-    border-top: 1px solid #e5e7eb;
+    margin-top: 18px;
     width: 100%;
   }
 
@@ -940,28 +924,44 @@
     padding: 6px 14px;
     border-radius: 6px;
   }
+
+  /* Sekcja z drugim obrazkiem (2027) na dole */
+  .second-banner-box {
+    width: 100%;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #e5e7eb; /* Linia oddzielająca obie sekcje */
+  }
+
+  .banner-caption {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    margin: 14px 0 0 0;
+  }
 </style>
 
 <!-- Sponsor 2: Weekly Analysis -->
 <a href="https://xtb.com" target="_blank" rel="noopener" class="sponsor-card">
     
-    <!-- Pierwszy obrazek na górze -->
+    <!-- 1. Pierwsze zdjęcie -->
     <img src="weekly_banner.png" alt="Bieżąca analiza rynków?" class="sponsor-banner">
 
-    <!-- Drugi obrazek pod spodem wraz z napisem -->
-    <div class="second-banner-box">
-        <img src="2027.png" alt="Czego spodziewać się w 2027 roku?" class="sponsor-banner">
-        <p class="banner-caption">Czego spodziewać się w 2027 roku?</p>
-    </div>
-
-    <!-- Dolna sekcja informacyjna -->
+    <!-- 2. Stopka bezpośrednio pod pierwszym zdjęciem -->
     <div class="sponsor-info">
         <div class="sponsor-label">📊 Analiza Tygodniowa</div>
         <h2 class="sponsor-title">Co Przyniesie Tydzień?</h2>
         <span class="weekly-update-badge">🔄 Aktualizacja Co Tydzień</span>
     </div>
 
+    <!-- 3. Drugie zdjęcie z podpisem na dole -->
+    <div class="second-banner-box">
+        <img src="2027.png" alt="Czego spodziewać się w 2027 roku?" class="sponsor-banner">
+        <p class="banner-caption">Czego spodziewać się w 2027 roku?</p>
+    </div>
+
 </a>
+
 
                 </div>
             </div>
