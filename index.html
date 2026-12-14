@@ -673,6 +673,7 @@
     <button class="tab-button" data-tab="ideas" onclick="switchTab('ideas')"><img class="tab-icon" src="img/ikony/ikona-pomysly.png" alt="">Pomysły Inwestycyjne</button>
     <button class="tab-button" onclick="window.location.href='wykres-ichimoku.html'"><img class="tab-icon" src="img/ikony/ikona-wykresy.png" alt="">Wykresy</button>
     <button class="tab-button" onclick="window.open('webinary.html', '_blank')"><img class="tab-icon" src="img/ikony/ikona-webinary.png" alt="">Webinary</button>
+    <button class="tab-button" onclick="window.location.href='symulator-equity.html'"><img class="tab-icon" src="img/ikony/ikona-symulator.png" alt="" onerror="this.src='img/ikony/ikona-kalkulator.png'; this.onerror=null;">Symulator Equity</button>
 </div>
 
         <!-- Tab 1: Dashboard -->
@@ -975,8 +976,10 @@
 
 </div>
 
+                </div>
             </div>
         </div>
+        <!-- /Tab 1: Dashboard -->
 
         <!-- Tab 3: Pomysły Inwestycyjne -->
         <div id="ideas" class="tab-content">
@@ -1011,7 +1014,7 @@
         </div>
     </div>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    <script>
         let chart = null;
 
         // Tab switching
