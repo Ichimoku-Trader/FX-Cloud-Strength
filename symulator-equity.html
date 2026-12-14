@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Symulator Equity Curve (Monte Carlo) | Ichimoku Trader</title>
+<meta name="description" content="Darmowy symulator krzywej kapitału Monte Carlo: win rate, RR, ryzyko na transakcję, drawdown, serie strat. Ichimoku Trader.">
+<style>
+  :root{
+    --bg:#0f1520; --card:#1c2533; --card2:#222c3b; --line:#2e3a4d;
+    --txt:#e8edf5; --mut:#8d9ab0; --blue:#2f80ed; --green:#22c55e; --red:#ef4444;
+    --amber:#f5b942;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+  .wrap{max-width:1240px;margin:0 auto;padding:28px 18px 40px}
+  header{margin-bottom:18px}
+  .brand{display:inline-flex;align-items:center;gap:8px;color:var(--amber);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+  .brand i{width:9px;height:9px;border-radius:50%;background:var(--amber);display:inline-block}
+  h1{margin:6px 0 4px;font-size:clamp(22px,3vw,30px)}
+  header p{margin:0;color:var(--mut);max-width:760px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+  .top{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:22px}
+  @media(max-width:860px){.top{grid-template-columns:1fr}}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field.full{grid-column:1/-1}
+  label{font-size:12.5px;color:var(--mut)}
+  input[type=number],select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:10px 12px;font-size:15px;font-family:inherit}
+  input:focus,select:focus{outline:none;border-color:var(--blue)}
+  .btn{grid-column:1/-1;margin-top:4px;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+  .btn:hover{filter:brightness(1.1)}
+  .hint{font-size:11.5px;color:var(--mut);margin-top:2px}
+  .res{border:1.5px solid var(--green);background:rgba(34,197,94,.07);border-radius:14px;padding:20px;transition:.2s}
+  .res.median{border-color:var(--blue);background:rgba(47,128,237,.08)}
+  .res.worst{border-color:var(--red);background:rgba(239,68,68,.08)}
+  .res h2{margin:0 0 12px;font-size:17px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .tab{background:#323d4f;color:#cdd5e2;border:0;border-radius:999px;padding:8px 15px;font-weight:600;cursor:pointer;font-family:inherit;font-size:13.5px}
+  .tab.on.best{background:var(--green);color:#fff}.tab.on.median{background:var(--blue);color:#fff}.tab.on.worst{background:var(--red);color:#fff}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 18px}
+  @media(max-width:520px){.kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi > span{display:block;font-size:12.5px;color:var(--mut)}
+  .kpi b{font-size:clamp(17px,2.2vw,23px);font-variant-numeric:tabular-nums}
+  .pos{color:var(--green)}.neg{color:var(--red)}
+  .edge{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--card2);font-size:13.5px;color:#cdd5e2}
+  .chart-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+  .chart-head h2{margin:0;font-size:19px}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);align-items:center}
+  .legend em{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+  .legend label{display:inline-flex;gap:6px;align-items:center;cursor:pointer;color:var(--txt);font-size:12.5px}
+  .chart-box{position:relative;height:440px}
+  canvas{display:block;width:100%;height:100%}
+  #tip{position:absolute;pointer-events:none;background:#0d131c;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12.5px;display:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+  #tip div{display:flex;justify-content:space-between;gap:14px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--card2);border-radius:11px;padding:13px 14px}
+  .stat span{display:block;font-size:12px;color:var(--mut)}
+  .stat b{font-size:19px;font-variant-numeric:tabular-nums}
+  .stat small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}
+  h3{margin:0 0 12px;font-size:17px}
+  .note{color:var(--mut);font-size:12.5px;margin-top:14px}
+  footer{color:var(--mut);font-size:12px;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><i></i>Ichimoku Trader</div>
+    <h1>Symulator krzywej kapitału (Monte Carlo)</h1>
+    <p>Sprawdź, jak może wyglądać Twój rachunek przy danym win rate, RR i ryzyku na transakcję. Symulator losuje tysiące możliwych kolejności wygranych i strat, żebyś zobaczył nie tylko „średni” wynik, ale też realne drawdowny i serie strat.</p>
+  </header>
+
+  <section class="card top">
+    <form id="form" class="fields" onsubmit="event.preventDefault();run();">
+      <div class="field"><label for="wr">Skuteczność / Win rate (%)</label><input id="wr" type="number" value="50" min="1" max="99" step="0.1"></div>
+      <div class="field"><label for="rr">Risk : Reward (1 : X)</label><input id="rr" type="number" value="2" min="0.1" max="50" step="0.1"></div>
+      <div class="field"><label for="risk">Ryzyko na transakcję (%)</label><input id="risk" type="number" value="1" min="0.01" max="100" step="0.01"></div>
+      <div class="field"><label for="n">Liczba transakcji</label><input id="n" type="number" value="500" min="10" max="2000" step="1"></div>
+      <div class="field"><label for="cap">Kapitał początkowy ($)</label><input id="cap" type="number" value="1000" min="1" step="1"></div>
+      <div class="field"><label for="sims">Liczba symulacji</label><input id="sims" type="number" value="1000" min="10" max="2000" step="10"></div>
+      <div class="field"><label for="mode">Wielkość pozycji</label>
+        <select id="mode" title="Procent składany: % od bieżącego kapitału. Stała kwota: % od kapitału startowego."><option value="1">Procent składany</option><option value="0">Stała kwota</option></select>
+      </div>
+      <div class="field"><label for="cost">Koszty na transakcję (w R)</label><input id="cost" type="number" value="0" min="0" max="5" step="0.01"><div class="hint">spread + prowizja + poślizg, np. 0.05 = 5% ryzyka</div></div>
+      <button class="btn" type="submit">Oblicz / Losuj ponownie</button>
+    </form>
+
+    <div id="res" class="res">
+      <h2 id="resTitle">Wynik (najlepszy przypadek)</h2>
+      <div class="tabs">
+        <button class="tab best on" data-v="best">Najlepszy</button>
+        <button class="tab median" data-v="median">Mediana</button>
+        <button class="tab worst" data-v="worst">Najgorszy</button>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><span>Kapitał początkowy</span><b id="kStart">–</b></div>
+        <div class="kpi"><span>Kapitał końcowy</span><b id="kEnd">–</b></div>
+        <div class="kpi"><span>Wynik w %</span><b id="kPct">–</b></div>
+        <div class="kpi"><span>Max drawdown</span><b id="kDD">–</b></div>
+        <div class="kpi"><span>Max seria strat</span><b id="kCL">–</b></div>
+        <div class="kpi"><span>Max seria zysków</span><b id="kCW">–</b></div>
+      </div>
+      <div class="edge" id="edge"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="chart-head">
+      <h2>Krzywa kapitału</h2>
+      <div class="legend">
+        <span><em style="background:var(--red)"></em>Najgorszy</span>
+        <span><em style="background:var(--blue)"></em>Mediana</span>
+        <span><em style="background:var(--green)"></em>Najlepszy</span>
+        <span><em style="background:rgba(47,128,237,.35);height:9px"></em>Przedział 5–95%</span>
+        <label><input type="checkbox" id="log"> Skala logarytmiczna</label>
+      </div>
+    </div>
+    <div class="chart-box" id="box"><canvas id="chart"></canvas><div id="tip"></div></div>
+  </section>
+
+  <section class="card">
+    <h3>Statystyki ze wszystkich symulacji</h3>
+    <div class="stats" id="stats"></div>
+    <p class="note">„Najlepszy” i „najgorszy” to skrajne przebiegi spośród wszystkich symulacji, a nie granice możliwości. Przy większej liczbie symulacji skrajności będą jeszcze dalej. Do planowania używaj mediany i 95. percentyla drawdownu.</p>
+  </section>
+
+  <footer>© Ichimoku Trader · Symulacja ma charakter wyłącznie edukacyjny i nie stanowi rekomendacji inwestycyjnej. Zakłada niezależne transakcje o stałym win rate i RR – rynek bywa mniej łaskawy.</footer>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const fmtMoney = v => new Intl.NumberFormat('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2}).format(v) + ' $';
+  const fmtPct = (v,d=2) => new Intl.NumberFormat('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v) + '%';
+  const fmtNum = (v,d=2) => new Intl.NumberFormat('pl-PL',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
+  const fmtAxis = v => {
+    const a = Math.abs(v);
+    if(a>=1e9) return fmtNum(v/1e9, a>=1e10?0:1)+' mld $';
+    if(a>=1e6) return fmtNum(v/1e6, a>=1e7?0:1)+' mln $';
+    if(a>=1e3) return fmtNum(v/1e3, a>=1e4?0:1)+' tys. $';
+    return fmtNum(v, a<10?2:0)+' $';
+  };
+  const clamp = (v,lo,hi) => Math.min(hi,Math.max(lo,v));
+
+  let S = null, view = 'best', hoverIdx = null;
+  const SAMPLE_PATHS = 25;
+
+  function readParams(){
+    const g = (id,lo,hi,def) => { const v = parseFloat($(id).value); const r = isFinite(v)?clamp(v,lo,hi):def; $(id).value = r; return r; };
+    return {
+      wr: g('wr',1,99,50)/100, rr: g('rr',0.1,50,2), risk: g('risk',0.01,100,1)/100,
+      n: Math.round(g('n',10,2000,500)), cap: g('cap',1,1e12,1000), sims: Math.round(g('sims',10,2000,1000)),
+      compound: $('mode').value === '1', cost: g('cost',0,5,0)
+    };
+  }
+
+  function simulate(p){
+    const {wr,rr,risk,n,cap,sims,compound,cost} = p;
+    const runs = new Array(sims);
+    const fixedRisk = cap*risk;
+    for(let s=0;s<sims;s++){
+      const path = new Float32Array(n+1); path[0]=cap;
+      let eq=cap, peak=cap, mdd=0, cl=0, cw=0, mcl=0, mcw=0, wins=0;
+      for(let i=1;i<=n;i++){
+        if(eq>0){
+          const r = compound ? eq*risk : fixedRisk;
+          if(Math.random()<wr){ eq += r*(rr-cost); wins++; cw++; cl=0; if(cw>mcw) mcw=cw; }
+          else { eq -= r*(1+cost); cl++; cw=0; if(cl>mcl) mcl=cl; }
+          if(eq<0) eq=0;
+          if(eq>peak) peak=eq;
+          const dd=(peak-eq)/peak; if(dd>mdd) mdd=dd;
+        }
+        path[i]=eq;
+      }
+      runs[s] = {path, end:eq, mdd, mcl, mcw, wins};
+    }
+    runs.sort((a,b)=>a.end-b.end);
+    // percentile band per step
+    const lo = new Float32Array(n+1), hi = new Float32Array(n+1), col = new Float32Array(sims);
+    const i5 = Math.floor(0.05*(sims-1)), i95 = Math.ceil(0.95*(sims-1));
+    for(let i=0;i<=n;i++){
+      for(let s=0;s<sims;s++) col[s]=runs[s].path[i];
+      col.sort(); lo[i]=col[i5]; hi[i]=col[i95];
+    }
+    const pick = []; const step = sims/SAMPLE_PATHS;
+    for(let k=0;k<SAMPLE_PATHS && k<sims;k++) pick.push(runs[Math.floor(k*step+step/2)]);
+    return {p, runs, lo, hi, samples:pick,
+      best:runs[sims-1], worst:runs[0], median:runs[Math.floor((sims-1)/2)]};
+  }
+
+  function pctile(arr,q){ const a=[...arr].sort((x,y)=>x-y); return a[Math.min(a.length-1,Math.max(0,Math.round(q*(a.length-1))))]; }
+
+  function renderResults(){
+    const r = S[view], p = S.p;
+    const titles = {best:'Wynik (najlepszy przypadek)', median:'Wynik (mediana – typowy przypadek)', worst:'Wynik (najgorszy przypadek)'};
+    $('res').className = 'res ' + view;
+    $('resTitle').textContent = titles[view];
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t.dataset.v===view));
+    const pct = (r.end/p.cap-1)*100;
+    $('kStart').textContent = fmtMoney(p.cap);
+    $('kEnd').textContent = fmtMoney(r.end);
+    $('kPct').innerHTML = `<span class="${pct>=0?'pos':'neg'}">${pct>=0?'+':''}${fmtPct(pct)}</span>`;
+    $('kDD').textContent = fmtPct(r.mdd*100);
+    $('kCL').textContent = r.mcl;
+    $('kCW').textContent = r.mcw;
+  }
+
+  function renderStats(){
+    const {runs,p} = S;
+    const exp = p.wr*(p.rr-p.cost) - (1-p.wr)*(1+p.cost);
+    const be = (1+p.cost)/(p.rr+1)*100;
+    const dds = runs.map(r=>r.mdd*100), cls = runs.map(r=>r.mcl), ends = runs.map(r=>r.end);
+    const profit = runs.filter(r=>r.end>p.cap).length/runs.length*100;
+    const dd20 = dds.filter(d=>d>=20).length/dds.length*100;
+    const dd50 = dds.filter(d=>d>=50).length/dds.length*100;
+    const ruined = runs.filter(r=>r.end<=0.01*p.cap).length/runs.length*100;
+    $('edge').innerHTML = `Oczekiwana wartość: <b class="${exp>=0?'pos':'neg'}">${exp>=0?'+':''}${fmtNum(exp)} R</b> na transakcję · próg rentowności przy tym RR: <b>${fmtNum(be,1)}%</b> skuteczności` +
+      (exp<0 ? '<br><span class="neg">Ten system ma ujemne oczekiwanie – w długim terminie traci niezależnie od zarządzania kapitałem.</span>' : '');
+    const st = [
+      ['Szansa na zysk', fmtPct(profit,1), 'odsetek symulacji kończących się na plusie'],
+      ['Kapitał końcowy – mediana', fmtMoney(S.median.end), 'połowa wyników jest wyższa, połowa niższa'],
+      ['Kapitał – 5. percentyl', fmtMoney(pctile(ends,0.05)), '95% symulacji skończyło wyżej'],
+      ['Kapitał – 95. percentyl', fmtMoney(pctile(ends,0.95)), 'tylko 5% symulacji skończyło wyżej'],
+      ['Max drawdown – mediana', fmtPct(pctile(dds,0.5),1), 'typowe najgłębsze obsunięcie'],
+      ['Max drawdown – 95. percentyl', fmtPct(pctile(dds,0.95),1), 'na to musisz być gotowy psychicznie'],
+      ['Seria strat – 95. percentyl', pctile(cls,0.95)+' z rzędu', 'mediana: '+pctile(cls,0.5)+' z rzędu'],
+      ['Ryzyko DD ≥ 20% / ≥ 50%', fmtPct(dd20,1)+' / '+fmtPct(dd50,1), ruined>0 ? 'utrata ≥99% kapitału: '+fmtPct(ruined,1) : 'brak bankructw w symulacjach']
+    ];
+    $('stats').innerHTML = st.map(s=>`<div class="stat"><span>${s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></div>`).join('');
+  }
+
+  // ---------- Chart ----------
+  const cv = $('chart'), box = $('box'), tip = $('tip');
+  const PAD = {l:78, r:16, t:14, b:38};
+
+  function niceStep(range,count){ const raw=range/count, p=Math.pow(10,Math.floor(Math.log10(raw))), f=raw/p; return (f<1.5?1:f<3?2:f<7?5:10)*p; }
+
+  function draw(){
+    if(!S) return;
+    const dpr = window.devicePixelRatio||1, W = box.clientWidth, H = box.clientHeight;
+    cv.width = W*dpr; cv.height = H*dpr;
+    const ctx = cv.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    const n = S.p.n, log = $('log').checked;
+    const pw = W-PAD.l-PAD.r, ph = H-PAD.t-PAD.b;
+
+    let ymin = Infinity, ymax = -Infinity;
+    const scan = a => { for(let i=0;i<a.length;i++){ const v=a[i]; if(v<ymin) ymin=v; if(v>ymax) ymax=v; } };
+    scan(S.best.path); scan(S.worst.path); scan(S.lo); scan(S.hi); S.samples.forEach(s=>scan(s.path));
+    const floor = S.p.cap*0.01;
+    if(log){ ymin=Math.max(ymin,floor); }
+    else { ymin=Math.min(ymin,S.p.cap); const pad=(ymax-ymin)*0.05; ymin=Math.max(0,ymin-pad); ymax+=pad; }
+    if(ymax<=ymin) ymax=ymin*1.1+1;
+    const T = v => log ? Math.log10(Math.max(v,floor)) : v;
+    const tmin = log ? Math.log10(ymin)-0.03 : ymin, tmax = log ? Math.log10(ymax)+0.03 : ymax;
+    const X = i => PAD.l + i/n*pw;
+    const Y = v => PAD.t + ph - (T(v)-tmin)/(tmax-tmin)*ph;
+
+    // grid + y labels
+    ctx.font = '11.5px Inter,system-ui,sans-serif'; ctx.fillStyle = '#8d9ab0'; ctx.strokeStyle = '#2b3646'; ctx.lineWidth = 1;
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    let yt = [];
+    if(log){
+      for(let e=Math.floor(tmin); e<=Math.ceil(tmax); e++) for(const m of [1,2,5]){ const v=m*Math.pow(10,e), t=Math.log10(v); if(t>=tmin&&t<=tmax) yt.push(v); }
+      if(yt.length>9) yt = yt.filter(v=>Math.abs(Math.log10(v)%1)<1e-9);
+    } else {
+      const st = niceStep(ymax-ymin,6); for(let v=Math.ceil(ymin/st)*st; v<=ymax+1e-9; v+=st) yt.push(v);
+    }
+    yt.forEach(v=>{ const y=Math.round(Y(v))+.5; ctx.beginPath(); ctx.moveTo(PAD.l,y); ctx.lineTo(W-PAD.r,y); ctx.stroke(); ctx.fillText(fmtAxis(v), PAD.l-8, y); });
+    // x labels
+    ctx.textAlign='center'; ctx.textBaseline='top';
+    const xs = niceStep(n, Math.max(4,Math.floor(pw/70)));
+    for(let i=0;i<=n;i+=xs){ const x=Math.round(X(i))+.5; ctx.beginPath(); ctx.moveTo(x,PAD.t); ctx.lineTo(x,PAD.t+ph); ctx.stroke(); ctx.fillText(i, x, PAD.t+ph+7); }
+    ctx.fillText('Numer transakcji', PAD.l+pw/2, H-15);
+
+    // start capital line
+    ctx.setLineDash([5,5]); ctx.strokeStyle='rgba(245,185,66,.55)'; ctx.beginPath(); ctx.moveTo(PAD.l,Y(S.p.cap)); ctx.lineTo(W-PAD.r,Y(S.p.cap)); ctx.stroke(); ctx.setLineDash([]);
+
+    // band
+    ctx.fillStyle='rgba(47,128,237,.13)'; ctx.beginPath();
+    for(let i=0;i<=n;i++){ const x=X(i), y=Y(S.hi[i]); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }
+    for(let i=n;i>=0;i--) ctx.lineTo(X(i),Y(S.lo[i]));
+    ctx.closePath(); ctx.fill();
+
+    const line = (path,color,w) => { ctx.strokeStyle=color; ctx.lineWidth=w; ctx.beginPath(); for(let i=0;i<=n;i++){ const x=X(i), y=Y(path[i]); i?ctx.lineTo(x,y):ctx.moveTo(x,y); } ctx.stroke(); };
+    S.samples.forEach(s=>line(s.path,'rgba(160,170,190,.22)',1));
+    const order = ['worst','median','best'].filter(k=>k!==view).concat(view);
+    const colors = {best:'#22c55e', median:'#2f80ed', worst:'#ef4444'};
+    order.forEach(k=>line(S[k].path, colors[k], k===view?2.6:1.6));
+
+    // hover
+    if(hoverIdx!==null){
+      const x=X(hoverIdx); ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x,PAD.t); ctx.lineTo(x,PAD.t+ph); ctx.stroke();
+      ['best','median','worst'].forEach(k=>{ ctx.fillStyle=colors[k]; ctx.beginPath(); ctx.arc(x,Y(S[k].path[hoverIdx]),4,0,7); ctx.fill(); });
+    }
+    draw.X = X; draw.pw = pw;
+  }
+
+  function onMove(e){
+    if(!S) return;
+    const r = box.getBoundingClientRect(), mx = e.clientX - r.left;
+    if(mx<PAD.l || mx>r.width-PAD.r){ onLeave(); return; }
+    hoverIdx = clamp(Math.round((mx-PAD.l)/draw.pw*S.p.n),0,S.p.n);
+    draw();
+    const row = (lbl,c,v) => `<div><span style="color:${c}">${lbl}</span><b>${fmtMoney(v)}</b></div>`;
+    tip.innerHTML = `<div style="color:#8d9ab0;margin-bottom:4px">Transakcja #${hoverIdx}</div>` +
+      row('Najlepszy','#22c55e',S.best.path[hoverIdx]) + row('Mediana','#2f80ed',S.median.path[hoverIdx]) + row('Najgorszy','#ef4444',S.worst.path[hoverIdx]) +
+      `<div style="color:#8d9ab0;margin-top:4px"><span>Przedział 5–95%</span><span>${fmtAxis(S.lo[hoverIdx])} – ${fmtAxis(S.hi[hoverIdx])}</span></div>`;
+    tip.style.display='block';
+    const tw = tip.offsetWidth, x = draw.X(hoverIdx);
+    tip.style.left = (x+14+tw > r.width ? x-14-tw : x+14) + 'px';
+    tip.style.top = '18px';
+  }
+  function onLeave(){ hoverIdx=null; tip.style.display='none'; draw(); }
+
+  function run(){
+    S = simulate(readParams());
+    renderResults(); renderStats(); draw();
+  }
+  window.run = run;
+
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{ view=t.dataset.v; renderResults(); draw(); }));
+  $('log').addEventListener('change', draw);
+  box.addEventListener('mousemove', onMove); box.addEventListener('mouseleave', onLeave);
+  box.addEventListener('touchmove', e=>{ onMove(e.touches[0]); }, {passive:true});
+  window.addEventListener('resize', draw);
+  run();
+})();
+</script>
+</body>
+</html>
